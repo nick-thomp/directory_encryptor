@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+# Optional: show local variables on failure
+# (very helpful for debugging crypto and workers)
+log_cli = true
+log_cli_level = "INFO"
+
+# Optional: coverage configuration (if you install pytest-cov)
+# addopts = "-ra --strict-markers --cov=directory_encryptor --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = [
+    "tests/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
